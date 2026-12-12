@@ -460,9 +460,9 @@
             color: white;
             letter-spacing: 1px;
         }
-        .chip-time   { background: #8e7cc3; } /* 時間 */
-        .chip-person { background: #6b9bd1; } /* 人物 */
-        .chip-thing  { background: #e08a5f; } /* 事情 */
+        .chip-time   { background: #8e7cc3; }
+        .chip-person { background: #6b9bd1; }
+        .chip-thing  { background: #e08a5f; }
         .triple-plus { color: #b9a48f; font-size: 1.5rem; }
 
         .triple-examples {
@@ -491,6 +491,140 @@
             margin-top: 2px;
         }
 
+        /* --- 標點符號練習 --- */
+        .punc-intro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .punc-intro-card {
+            background: #fdf8f2;
+            border-radius: 16px;
+            padding: 18px;
+            border: 2px solid #f0e4d5;
+            text-align: center;
+        }
+        .punc-intro-symbol {
+            font-size: 2.6rem;
+            font-weight: bold;
+            color: #8b6b4d;
+            line-height: 1.2;
+        }
+        .punc-intro-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #6b4f3a;
+            margin: 6px 0;
+        }
+        .punc-intro-desc {
+            font-size: 0.95rem;
+            color: #6b5b4f;
+            line-height: 1.5;
+        }
+        .punc-intro-example {
+            margin-top: 10px;
+            font-size: 1rem;
+            color: #3e2e1f;
+            background: white;
+            border-radius: 8px;
+            padding: 8px 10px;
+            border-left: 3px solid #e3c9a8;
+        }
+
+        .punc-card {
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            border: 2px solid #f0e4d5;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            transition: border-color 0.2s;
+        }
+        .punc-card:hover { border-color: #d4b896; }
+
+        .punc-sentence {
+            font-size: 1.7rem;
+            letter-spacing: 2px;
+            line-height: 1.9;
+            text-align: center;
+            color: #3e2e1f;
+        }
+
+        .punc-slot {
+            display: inline-block;
+            min-width: 1.4em;
+            height: 1.4em;
+            line-height: 1.4em;
+            border-bottom: 3px dashed #b9a48f;
+            margin: 0 4px;
+            cursor: pointer;
+            text-align: center;
+            vertical-align: middle;
+            color: #c62828;
+            font-weight: bold;
+            transition: all 0.15s;
+            border-radius: 3px 3px 0 0;
+        }
+        .punc-slot.punc-active {
+            background: #fff3cd;
+            border-bottom-color: #ff9800;
+            box-shadow: 0 0 8px rgba(255,152,0,0.4);
+        }
+        .punc-slot.punc-correct {
+            color: #2e7d32;
+            border-bottom-color: #4caf50;
+            border-bottom-style: solid;
+            cursor: default;
+            background: #e8f5e9;
+        }
+        .punc-slot.punc-wrong {
+            background: #ffebee;
+            border-bottom-color: #f44336;
+            animation: shake 0.3s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .punc-btn-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .punc-btn {
+            width: 58px;
+            height: 58px;
+            font-size: 1.7rem;
+            font-weight: bold;
+            border: 2px solid #e3c9a8;
+            border-radius: 14px;
+            background: #fdf8f2;
+            color: #6b4f3a;
+            cursor: pointer;
+            transition: all 0.15s;
+            line-height: 1;
+        }
+        .punc-btn:hover {
+            background: #e3c9a8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .punc-btn:active { transform: scale(0.94); }
+
+        .punc-feedback {
+            font-size: 1.1rem;
+            color: #4caf50;
+            font-weight: bold;
+            min-height: 1.4em;
+        }
+
         @media (max-width: 700px) {
             h1 { font-size: 1.6rem; }
             .tab-btn { font-size: 1rem; padding: 8px 18px; }
@@ -507,6 +641,9 @@
             .triple-example { font-size: 1.05rem; }
             .embed-section { padding: 16px; }
             .embed-box { padding: 4px; }
+            .punc-sentence { font-size: 1.3rem; }
+            .punc-btn { width: 48px; height: 48px; font-size: 1.4rem; }
+            .punc-intro-symbol { font-size: 2.2rem; }
         }
     </style>
 </head>
@@ -520,6 +657,7 @@
     <button class="tab-btn" onclick="switchTab('pictogram')">🖼️ 象形字配對</button>
     <button class="tab-btn" onclick="switchTab('wordmatch')">🔗 詞語配對</button>
     <button class="tab-btn" onclick="switchTab('triple')">📝 三素句</button>
+    <button class="tab-btn" onclick="switchTab('punctuation')">🔤 標點符號</button>
 </div>
 
 <!-- ================= 分頁一：詞語卡 ================= -->
@@ -746,6 +884,44 @@
     </div>
 </div>
 
+<!-- ================= 分頁六：標點符號練習 ================= -->
+<div id="punctuation" class="tab-content">
+    <div class="pictogram-section">
+        <div class="match-title">標點符號練習（，。：「」）</div>
+        <div class="hint-text">先認識四個標點符號（，。：「」），然後點擊句子中的空格，再點擊下方正確的標點填入。填對會變綠色。</div>
+
+        <div class="punc-intro-grid">
+            <div class="punc-intro-card">
+                <div class="punc-intro-symbol">，</div>
+                <div class="punc-intro-name">逗號</div>
+                <div class="punc-intro-desc">表示句子中間的停頓</div>
+                <div class="punc-intro-example">早上，我喝牛奶。</div>
+            </div>
+            <div class="punc-intro-card">
+                <div class="punc-intro-symbol">。</div>
+                <div class="punc-intro-name">句號</div>
+                <div class="punc-intro-desc">表示一句話說完</div>
+                <div class="punc-intro-example">我喜歡吃西瓜。</div>
+            </div>
+            <div class="punc-intro-card">
+                <div class="punc-intro-symbol">：</div>
+                <div class="punc-intro-name">冒號</div>
+                <div class="punc-intro-desc">表示提示下文，常用在説話前</div>
+                <div class="punc-intro-example">媽媽説：「快點吃飯。」</div>
+            </div>
+            <div class="punc-intro-card">
+                <div class="punc-intro-symbol">「」</div>
+                <div class="punc-intro-name">引號</div>
+                <div class="punc-intro-desc">把説的話括起來</div>
+                <div class="punc-intro-example">媽媽説：「快點吃飯。」</div>
+            </div>
+        </div>
+
+        <div id="puncList"></div>
+        <button class="reset-btn" onclick="initPunctuation()">🔄 重新練習</button>
+    </div>
+</div>
+
 <script>
     // ========== 語音朗讀 ==========
     function speak(text) {
@@ -767,11 +943,12 @@
 
     // ========== 分頁切換 ==========
     const TAB_MAP = {
-        'cards':     0,
-        'match':     1,
-        'pictogram': 2,
-        'wordmatch': 3,
-        'triple':    4
+        'cards':       0,
+        'match':       1,
+        'pictogram':   2,
+        'wordmatch':   3,
+        'triple':      4,
+        'punctuation': 5
     };
 
     function switchTab(tabId) {
@@ -1021,10 +1198,134 @@
         initPictogram();
     }
 
+    // ========== 標點符號練習 ==========
+    const puncExercises = [
+        '我喜歡吃西瓜{。}',
+        '早上{，}媽媽洗衣服{。}',
+        '弟弟説{：}{「}我想玩彈弓{。}{」}',
+        '媽媽説{：}{「}快點吃飯{。}{」}',
+        '星期六{，}哥哥玩玩具車{。}',
+        '老師説{：}{「}大家安靜{。}{」}'
+    ];
+
+    const PUNC_OPTIONS = ['，', '。', '：', '「', '」'];
+    let currentPuncSlot = null;
+
+    // 把模板解析成文字段與空位段
+    function parsePuncTemplate(tpl) {
+        const parts = [];
+        const regex = /\{([^}]*)\}/g;
+        let lastIndex = 0;
+        let match;
+        while ((match = regex.exec(tpl)) !== null) {
+            if (match.index > lastIndex) {
+                parts.push({ type: 'text', value: tpl.slice(lastIndex, match.index) });
+            }
+            parts.push({ type: 'blank', answer: match[1] });
+            lastIndex = regex.lastIndex;
+        }
+        if (lastIndex < tpl.length) {
+            parts.push({ type: 'text', value: tpl.slice(lastIndex) });
+        }
+        return parts;
+    }
+
+    function initPunctuation() {
+        const list = document.getElementById('puncList');
+        list.innerHTML = '';
+        currentPuncSlot = null;
+
+        puncExercises.forEach((tpl) => {
+            const parts = parsePuncTemplate(tpl);
+
+            const card = document.createElement('div');
+            card.className = 'punc-card';
+
+            const sentenceDiv = document.createElement('div');
+            sentenceDiv.className = 'punc-sentence';
+
+            parts.forEach(part => {
+                if (part.type === 'text') {
+                    sentenceDiv.appendChild(document.createTextNode(part.value));
+                } else {
+                    const slot = document.createElement('span');
+                    slot.className = 'punc-slot';
+                    slot.dataset.answer = part.answer;
+                    slot.onclick = () => selectPuncSlot(slot);
+                    sentenceDiv.appendChild(slot);
+                }
+            });
+
+            const btnRow = document.createElement('div');
+            btnRow.className = 'punc-btn-row';
+            PUNC_OPTIONS.forEach(p => {
+                const btn = document.createElement('button');
+                btn.className = 'punc-btn';
+                btn.textContent = p;
+                btn.onclick = () => fillPunc(p);
+                btnRow.appendChild(btn);
+            });
+
+            const speakBtn = document.createElement('button');
+            speakBtn.className = 'speak-btn sentence-btn';
+            speakBtn.textContent = '📖 朗讀句子';
+            const fullSentence = parts
+                .map(p => p.type === 'text' ? p.value : p.answer)
+                .join('')
+                .replace(/[「」]/g, '');
+            speakBtn.onclick = () => speak(fullSentence);
+
+            const feedback = document.createElement('div');
+            feedback.className = 'punc-feedback';
+
+            card.appendChild(sentenceDiv);
+            card.appendChild(btnRow);
+            card.appendChild(speakBtn);
+            card.appendChild(feedback);
+            list.appendChild(card);
+        });
+    }
+
+    function selectPuncSlot(slot) {
+        if (slot.classList.contains('punc-correct')) return;
+        document.querySelectorAll('.punc-slot').forEach(s => s.classList.remove('punc-active'));
+        slot.classList.add('punc-active');
+        currentPuncSlot = slot;
+    }
+
+    function fillPunc(p) {
+        const slot = currentPuncSlot;
+        if (!slot || slot.classList.contains('punc-correct')) return;
+
+        slot.textContent = p;
+
+        if (p === slot.dataset.answer) {
+            slot.classList.add('punc-correct');
+            slot.classList.remove('punc-active');
+            const card = slot.closest('.punc-card');
+            const allCorrect = [...card.querySelectorAll('.punc-slot')]
+                .every(s => s.classList.contains('punc-correct'));
+            if (allCorrect) {
+                const fb = card.querySelector('.punc-feedback');
+                fb.textContent = '✅ 全部正確！';
+            }
+            currentPuncSlot = null;
+        } else {
+            slot.classList.add('punc-wrong');
+            const temp = slot;
+            setTimeout(() => {
+                temp.classList.remove('punc-wrong');
+                temp.textContent = '';
+            }, 600);
+            currentPuncSlot = null;
+        }
+    }
+
     // ========== 頁面載入 ==========
     window.onload = function() {
         initMatch();
         initPictogram();
+        initPunctuation();
     };
 </script>
 

@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第四課 我的家 · 一年級非華語教材</title>
+    <style>
+        * {
+            font-family: "HK Kai Tei", "DFHKStdKai-B5", "華康香港楷書", "KaiTi", "楷体", serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #fdf8f2;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #3e2e1f;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #6b4f3a;
+            border-bottom: 4px solid #e3c9a8;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            padding: 12px 30px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            background-color: #e3c9a8;
+            color: #3e2e1f;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+            box-shadow: 0 4px 0 #c4a88a;
+        }
+
+        .tab-btn.active {
+            background-color: #8b6b4d;
+            color: white;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #5a4534;
+        }
+
+        .tab-btn:hover { background-color: #d4b896; }
+        .tab-btn.active:hover { background-color: #7a5d42; }
+
+        .tab-content {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+            animation: fadeIn 0.3s;
+        }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 詞語卡 --- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 10px;
+        }
+
+        .word-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 2px solid #f0e4d5;
+            transition: transform 0.2s;
+        }
+        .word-card:hover { transform: scale(1.02); border-color: #d4b896; }
+
+        .card-image {
+            font-size: 4rem;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .card-word {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #4a3728;
+            margin: 5px 0;
+            letter-spacing: 2px;
+        }
+
+        .card-jyutping {
+            font-size: 1.1rem;
+            color: #8b6b4d;
+            background: #f5ede4;
+            padding: 4px 15px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+
+        .card-meaning {
+            font-size: 0.95rem;
+            color: #6b5b4f;
+            text-align: center;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            min-height: 40px;
+        }
+        .card-meaning .en {
+            display: block;
+            font-size: 0.85rem;
+            color: #9c8a7a;
+            margin-top: 3px;
+        }
+
+        .speak-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .speak-btn {
+            background: #8b6b4d;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+        .speak-btn:hover { background: #6b4f3a; }
+        .speak-btn:active { transform: scale(0.95); }
+        .speak-btn.sentence-btn { background: #5a8ba8; }
+        .speak-btn.sentence-btn:hover { background: #466f86; }
+
+        .card-example {
+            font-size: 1.15rem;
+            color: #3e2e1f;
+            background: #fdf8f2;
+            padding: 12px 15px;
+            border-radius: 12px;
+            width: 100%;
+            text-align: center;
+            border-left: 4px solid #e3c9a8;
+            line-height: 1.6;
+        }
+
+        /* --- 配詞練習 --- */
+        .match-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border: 2px solid #f0e4d5;
+        }
+
+        .match-title {
+            font-size: 1.5rem;
+            color: #6b4f3a;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .match-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .match-column {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .match-item {
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-size: 1.4rem;
+            text-align: center;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.2s;
+            user-select: none;
+            font-weight: bold;
+        }
+        .match-left .match-item { background: #e3f2fd; color: #1565c0; }
+        .match-right .match-item { background: #fce4ec; color: #c62828; }
+        .match-item.selected {
+            border-color: #ff9800;
+            transform: scale(1.02);
+            box-shadow: 0 0 15px rgba(255,152,0,0.4);
+        }
+        .match-item.matched {
+            background: #e8f5e9 !important;
+            color: #2e7d32 !important;
+            border-color: #4caf50;
+            cursor: default;
+            opacity: 0.7;
+        }
+        .match-item.matched::after { content: " ✓"; font-size: 1.2rem; }
+
+        .match-feedback {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+            min-height: 30px;
+            color: #4caf50;
+        }
+
+        .reset-btn {
+            margin-top: 20px;
+            padding: 10px 30px;
+            background: #e3c9a8;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: bold;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .reset-btn:hover { background: #d4b896; }
+
+        /* --- 象形字配對 --- */
+        .pictogram-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border: 2px solid #f0e4d5;
+        }
+
+        .pictogram-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .pictogram-left, .pictogram-right {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .pictogram-column-title {
+            font-size: 1.2rem;
+            color: #6b4f3a;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .pictogram-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+        }
+
+        .pictogram-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fdf8f2;
+            border-radius: 16px;
+            padding: 12px;
+            border: 2px solid #f0e4d5;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            aspect-ratio: 1 / 1;
+        }
+        .pictogram-card.selected {
+            border-color: #ff9800;
+            box-shadow: 0 0 15px rgba(255,152,0,0.4);
+            transform: scale(1.05);
+            background: #fff8e1;
+        }
+        .pictogram-card.matched {
+            background: #e8f5e9;
+            border-color: #4caf50;
+            cursor: default;
+            opacity: 0.8;
+        }
+        .pictogram-card.matched::after {
+            content: "✓";
+            position: absolute;
+            top: 5px;
+            right: 8px;
+            color: #4caf50;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .pictogram-svg {
+            width: 75%;
+            height: 75%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pictogram-svg svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 漢字卡片（右側） */
+        .char-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 15px;
+        }
+
+        .char-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e3f2fd;
+            border-radius: 16px;
+            padding: 15px 10px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1565c0;
+            min-height: 100px;
+            position: relative;
+        }
+        .char-card:hover { background: #bbdefb; }
+        .char-card.selected {
+            border-color: #ff9800;
+            box-shadow: 0 0 15px rgba(255,152,0,0.4);
+            transform: scale(1.05);
+            background: #fff8e1;
+            color: #e65100;
+        }
+        .char-card.matched {
+            background: #e8f5e9 !important;
+            color: #2e7d32 !important;
+            border-color: #4caf50;
+            cursor: default;
+            opacity: 0.8;
+        }
+        .char-card.matched::after {
+            content: "✓";
+            position: absolute;
+            top: 5px;
+            right: 8px;
+            color: #4caf50;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .picto-feedback {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+            min-height: 30px;
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .hint-text {
+            font-size: 0.9rem;
+            color: #9c8a7a;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        /* --- Wordwall 嵌入練習 --- */
+        .embed-section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border: 2px solid #f0e4d5;
+        }
+
+        .embed-box {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 16px;
+            background: #fdf8f2;
+            padding: 10px;
+        }
+
+        .embed-box iframe {
+            width: 100%;
+            max-width: 640px;
+            border: none;
+            border-radius: 12px;
+            display: block;
+        }
+
+        /* --- 三素句 --- */
+        .triple-sentence-block {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border: 2px solid #f0e4d5;
+            margin-bottom: 30px;
+        }
+        .triple-sentence-block:last-child { margin-bottom: 0; }
+
+        .triple-formula {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0 25px;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+        .triple-chip {
+            padding: 10px 22px;
+            border-radius: 30px;
+            color: white;
+            letter-spacing: 1px;
+        }
+        .chip-time   { background: #8e7cc3; } /* 時間 */
+        .chip-person { background: #6b9bd1; } /* 人物 */
+        .chip-thing  { background: #e08a5f; } /* 事情 */
+        .triple-plus { color: #b9a48f; font-size: 1.5rem; }
+
+        .triple-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        .triple-example {
+            background: #fdf8f2;
+            border-left: 5px solid #e3c9a8;
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #3e2e1f;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .seg-time   { color: #6a4c93; font-weight: bold; }
+        .seg-person { color: #2b6ca3; font-weight: bold; }
+        .seg-thing  { color: #c05621; font-weight: bold; }
+        .triple-example .triple-speak {
+            align-self: flex-start;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 700px) {
+            h1 { font-size: 1.6rem; }
+            .tab-btn { font-size: 1rem; padding: 8px 18px; }
+            .card-word { font-size: 1.8rem; }
+            .card-example { font-size: 1rem; }
+            .match-container { flex-direction: column; gap: 15px; }
+            .match-column { min-width: auto; }
+            .pictogram-layout { flex-direction: column; gap: 20px; }
+            .pictogram-grid, .char-grid { grid-template-columns: repeat(3, 1fr); }
+            .char-card { font-size: 1.5rem; min-height: 80px; }
+            .triple-sentence-block { padding: 20px; }
+            .triple-formula { font-size: 1rem; gap: 6px; }
+            .triple-chip { padding: 8px 14px; }
+            .triple-example { font-size: 1.05rem; }
+            .embed-section { padding: 16px; }
+            .embed-box { padding: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+<h1>第四課 我的家</h1>
+
+<div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('cards')">📇 詞語卡</button>
+    <button class="tab-btn" onclick="switchTab('match')">✏️ 配詞練習</button>
+    <button class="tab-btn" onclick="switchTab('pictogram')">🖼️ 象形字配對</button>
+    <button class="tab-btn" onclick="switchTab('wordmatch')">🔗 詞語配對</button>
+    <button class="tab-btn" onclick="switchTab('triple')">📝 三素句</button>
+</div>
+
+<!-- ================= 分頁一：詞語卡 ================= -->
+<div id="cards" class="tab-content active">
+    <div class="card-grid">
+        <div class="word-card">
+            <div class="card-image">🪵</div>
+            <div class="card-word">木頭</div>
+            <div class="card-jyutping">muk6 tau4</div>
+            <div class="card-meaning">木材 / Wood<span class="en">The hard material from trees.</span></div>
+            <div class="speak-row">
+                <button class="speak-btn" onclick="speak('木頭')">🔊 詞語</button>
+                <button class="speak-btn sentence-btn" onclick="speak('這張桌子是木頭做的。')">📖 句子</button>
+            </div>
+            <div class="card-example">這張桌子是木頭做的。</div>
+        </div>
+        <div class="word-card">
+            <div class="card-image">🏹</div>
+            <div class="card-word">彈弓</div>
+            <div class="card-jyutping">daan6 gung1</div>
+            <div class="card-meaning">彈弓 / Slingshot<span class="en">A Y-shaped toy for shooting stones.</span></div>
+            <div class="speak-row">
+                <button class="speak-btn" onclick="speak('彈弓')">🔊 詞語</button>
+                <button class="speak-btn sentence-btn" onclick="speak('弟弟在公園玩彈弓。')">📖 句子</button>
+            </div>
+            <div class="card-example">弟弟在公園玩彈弓。</div>
+        </div>
+        <div class="word-card">
+            <div class="card-image">👕</div>
+            <div class="card-word">衣服</div>
+            <div class="card-jyutping">ji1 fuk6</div>
+            <div class="card-meaning">衣服 / Clothes<span class="en">Things you wear on your body.</span></div>
+            <div class="speak-row">
+                <button class="speak-btn" onclick="speak('衣服')">🔊 詞語</button>
+                <button class="speak-btn sentence-btn" onclick="speak('媽媽幫我洗衣服。')">📖 句子</button>
+            </div>
+            <div class="card-example">媽媽幫我洗衣服。</div>
+        </div>
+        <div class="word-card">
+            <div class="card-image">🥛</div>
+            <div class="card-word">牛奶</div>
+            <div class="card-jyutping">ngau4 naai5</div>
+            <div class="card-meaning">牛奶 / Milk<span class="en">A white drink from cows.</span></div>
+            <div class="speak-row">
+                <button class="speak-btn" onclick="speak('牛奶')">🔊 詞語</button>
+                <button class="speak-btn sentence-btn" onclick="speak('我每天早上喝牛奶。')">📖 句子</button>
+            </div>
+            <div class="card-example">我每天早上喝牛奶。</div>
+        </div>
+        <div class="word-card">
+            <div class="card-image">🚗</div>
+            <div class="card-word">玩具車</div>
+            <div class="card-jyutping">wun6 geoi6 ce1</div>
+            <div class="card-meaning">玩具車 / Toy car<span class="en">A small car for playing.</span></div>
+            <div class="speak-row">
+                <button class="speak-btn" onclick="speak('玩具車')">🔊 詞語</button>
+                <button class="speak-btn sentence-btn" onclick="speak('哥哥送我一架玩具車。')">📖 句子</button>
+            </div>
+            <div class="card-example">哥哥送我一架玩具車。</div>
+        </div>
+        <div class="word-card">
+            <div class="card-image">🍉</div>
+            <div class="card-word">西瓜</div>
+            <div class="card-jyutping">sai1 gwaa1</div>
+            <div class="card-meaning">西瓜 / Watermelon<span class="en">A big green fruit with red flesh.</span></div>
+            <div class="speak-row">
+                <button class="speak-btn" onclick="speak('西瓜')">🔊 詞語</button>
+                <button class="speak-btn sentence-btn" onclick="speak('夏天我最愛吃西瓜。')">📖 句子</button>
+            </div>
+            <div class="card-example">夏天我最愛吃西瓜。</div>
+        </div>
+        <div class="word-card">
+            <div class="card-image">🍎</div>
+            <div class="card-word">蘋果</div>
+            <div class="card-jyutping">ping4 gwo2</div>
+            <div class="card-meaning">蘋果 / Apple<span class="en">A round red or green fruit.</span></div>
+            <div class="speak-row">
+                <button class="speak-btn" onclick="speak('蘋果')">🔊 詞語</button>
+                <button class="speak-btn sentence-btn" onclick="speak('這個蘋果又紅又甜。')">📖 句子</button>
+            </div>
+            <div class="card-example">這個蘋果又紅又甜。</div>
+        </div>
+        <div class="word-card">
+            <div class="card-image">🍖</div>
+            <div class="card-word">羊肉</div>
+            <div class="card-jyutping">joeng4 juk6</div>
+            <div class="card-meaning">羊肉 / Mutton<span class="en">Meat from a sheep.</span></div>
+            <div class="speak-row">
+                <button class="speak-btn" onclick="speak('羊肉')">🔊 詞語</button>
+                <button class="speak-btn sentence-btn" onclick="speak('冬天吃羊肉可以暖身。')">📖 句子</button>
+            </div>
+            <div class="card-example">冬天吃羊肉可以暖身。</div>
+        </div>
+        <div class="word-card">
+            <div class="card-image">🍚</div>
+            <div class="card-word">米飯</div>
+            <div class="card-jyutping">mai5 faan6</div>
+            <div class="card-meaning">米飯 / Rice<span class="en">Cooked white grains, a main food.</span></div>
+            <div class="speak-row">
+                <button class="speak-btn" onclick="speak('米飯')">🔊 詞語</button>
+                <button class="speak-btn sentence-btn" onclick="speak('爺爺每餐都要吃米飯。')">📖 句子</button>
+            </div>
+            <div class="card-example">爺爺每餐都要吃米飯。</div>
+        </div>
+        <div class="word-card">
+            <div class="card-image">🪆</div>
+            <div class="card-word">洋娃娃</div>
+            <div class="card-jyutping">joeng4 waa1 waa1</div>
+            <div class="card-meaning">洋娃娃 / Doll<span class="en">A toy that looks like a person.</span></div>
+            <div class="speak-row">
+                <button class="speak-btn" onclick="speak('洋娃娃')">🔊 詞語</button>
+                <button class="speak-btn sentence-btn" onclick="speak('妹妹抱着洋娃娃睡覺。')">📖 句子</button>
+            </div>
+            <div class="card-example">妹妹抱着洋娃娃睡覺。</div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= 分頁二：配詞練習 ================= -->
+<div id="match" class="tab-content">
+    <div class="match-section">
+        <div class="match-title">把左邊的詞語和右邊的詞語配成一個詞語</div>
+        <div class="hint-text">點擊左邊一個，再點擊右邊一個。配對成功會變綠色。</div>
+        <div class="match-container">
+            <div class="match-column match-left" id="matchLeft"></div>
+            <div class="match-column match-right" id="matchRight"></div>
+        </div>
+        <div class="match-feedback" id="matchFeedback"></div>
+        <button class="reset-btn" onclick="resetMatch()">🔄 重新練習</button>
+    </div>
+</div>
+
+<!-- ================= 分頁三：象形字配對 ================= -->
+<div id="pictogram" class="tab-content">
+    <div class="pictogram-section">
+        <div class="match-title">象形字與漢字配對</div>
+        <div class="hint-text">先點擊左邊的象形字圖片，再點擊右邊對應的漢字。配對成功會變綠色。</div>
+        <div class="pictogram-layout">
+            <div class="pictogram-left">
+                <div class="pictogram-column-title">📜 象形字（古文字）</div>
+                <div class="pictogram-grid" id="pictogramGrid"></div>
+            </div>
+            <div class="pictogram-right">
+                <div class="pictogram-column-title">🈶 現代漢字</div>
+                <div class="char-grid" id="charGrid"></div>
+            </div>
+        </div>
+        <div class="picto-feedback" id="pictoFeedback"></div>
+        <button class="reset-btn" onclick="resetPictogram()">🔄 重新練習</button>
+    </div>
+</div>
+
+<!-- ================= 分頁四：詞語配對（Wordwall） ================= -->
+<div id="wordmatch" class="tab-content">
+    <div class="embed-section">
+        <div class="match-title">詞語配對練習</div>
+        <div class="hint-text">把詞語和意思／圖片配對起來，看看你能答對多少！</div>
+        <div class="embed-box">
+            <iframe src="https://wordwall.net/embed/0c2c37d6fb65f4ec8adc40ea7272082a?themeId=65&templateId=3&fontStackId=0"
+                    width="640" height="420" frameborder="0" allowfullscreen
+                    title="詞語配對練習"></iframe>
+        </div>
+    </div>
+</div>
+
+<!-- ================= 分頁五：三素句 ================= -->
+<div id="triple" class="tab-content">
+    <div class="triple-sentence-block">
+        <div class="match-title">三素句（時間 + 人物 + 事情）</div>
+        <div class="hint-text">三素句由三個部分組成：<strong>時間</strong> + <strong>人物</strong> + <strong>事情</strong>。先讀一讀例句，再做下面的練習。</div>
+        <div class="triple-formula">
+            <span class="triple-chip chip-time">時間</span>
+            <span class="triple-plus">＋</span>
+            <span class="triple-chip chip-person">人物</span>
+            <span class="triple-plus">＋</span>
+            <span class="triple-chip chip-thing">事情</span>
+        </div>
+        <div class="triple-examples">
+            <div class="triple-example">
+                <span><span class="seg-time">早上</span>，<span class="seg-person">弟弟</span> <span class="seg-thing">吃蘋果</span>。</span>
+                <button class="speak-btn triple-speak" onclick="speak('早上，弟弟吃蘋果。')">🔊 朗讀</button>
+            </div>
+            <div class="triple-example">
+                <span><span class="seg-time">下午</span>，<span class="seg-person">媽媽</span> <span class="seg-thing">洗衣服</span>。</span>
+                <button class="speak-btn triple-speak" onclick="speak('下午，媽媽洗衣服。')">🔊 朗讀</button>
+            </div>
+            <div class="triple-example">
+                <span><span class="seg-time">晚上</span>，<span class="seg-person">妹妹</span> <span class="seg-thing">抱洋娃娃</span>。</span>
+                <button class="speak-btn triple-speak" onclick="speak('晚上，妹妹抱洋娃娃。')">🔊 朗讀</button>
+            </div>
+            <div class="triple-example">
+                <span><span class="seg-time">中午</span>，<span class="seg-person">爺爺</span> <span class="seg-thing">吃米飯</span>。</span>
+                <button class="speak-btn triple-speak" onclick="speak('中午，爺爺吃米飯。')">🔊 朗讀</button>
+            </div>
+            <div class="triple-example">
+                <span><span class="seg-time">星期六</span>，<span class="seg-person">哥哥</span> <span class="seg-thing">玩玩具車</span>。</span>
+                <button class="speak-btn triple-speak" onclick="speak('星期六，哥哥玩玩具車。')">🔊 朗讀</button>
+            </div>
+            <div class="triple-example">
+                <span><span class="seg-time">每天</span>，<span class="seg-person">我</span> <span class="seg-thing">喝牛奶</span>。</span>
+                <button class="speak-btn triple-speak" onclick="speak('每天，我喝牛奶。')">🔊 朗讀</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="triple-sentence-block">
+        <div class="match-title">練習一：辨別時間詞</div>
+        <div class="hint-text">找出句子中的時間詞，例如「早上」「下午」「星期六」。</div>
+        <div class="embed-box">
+            <iframe src="https://wordwall.net/embed/210ed52362bd3e6f162aacb7dfb08ffb?themeId=1&templateId=3&fontStackId=0"
+                    width="640" height="420" frameborder="0" allowfullscreen
+                    title="三素句練習一：辨別時間詞"></iframe>
+        </div>
+    </div>
+
+    <div class="triple-sentence-block">
+        <div class="match-title">練習二：重組句子</div>
+        <div class="hint-text">把「時間」「人物」「事情」排成一句通順的三素句。</div>
+        <div class="embed-box">
+            <iframe src="https://wordwall.net/embed/f9a48f2b1a431c87379c236f040daa3c?themeId=45&templateId=72&fontStackId=0"
+                    width="640" height="420" frameborder="0" allowfullscreen
+                    title="三素句練習二：重組句子"></iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== 語音朗讀 ==========
+    function speak(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'zh-HK';
+            utterance.rate = 0.85;
+            utterance.pitch = 1.0;
+            const voices = window.speechSynthesis.getVoices();
+            const cantoneseVoice = voices.find(v => v.lang === 'zh-HK' || v.lang === 'yue');
+            if (cantoneseVoice) utterance.voice = cantoneseVoice;
+            window.speechSynthesis.speak(utterance);
+        }
+    }
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = function() {};
+    }
+
+    // ========== 分頁切換 ==========
+    const TAB_MAP = {
+        'cards':     0,
+        'match':     1,
+        'pictogram': 2,
+        'wordmatch': 3,
+        'triple':    4
+    };
+
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        const btns = document.querySelectorAll('.tab-btn');
+        btns.forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        const idx = TAB_MAP[tabId];
+        if (btns[idx]) btns[idx].classList.add('active');
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ========== 配詞練習 ==========
+    const matchPairs = [
+        { left: '木', right: '頭', full: '木頭' },
+        { left: '彈', right: '弓', full: '彈弓' },
+        { left: '衣', right: '服', full: '衣服' },
+        { left: '牛', right: '奶', full: '牛奶' },
+        { left: '玩具', right: '車', full: '玩具車' },
+        { left: '西', right: '瓜', full: '西瓜' },
+        { left: '蘋', right: '果', full: '蘋果' },
+        { left: '羊', right: '肉', full: '羊肉' },
+        { left: '米', right: '飯', full: '米飯' },
+        { left: '洋', right: '娃娃', full: '洋娃娃' }
+    ];
+
+    let selectedLeft = null;
+    let selectedRight = null;
+    let matchedCount = 0;
+    const totalPairs = matchPairs.length;
+
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function initMatch() {
+        const leftCol = document.getElementById('matchLeft');
+        const rightCol = document.getElementById('matchRight');
+        leftCol.innerHTML = '';
+        rightCol.innerHTML = '';
+        selectedLeft = null;
+        selectedRight = null;
+        matchedCount = 0;
+        document.getElementById('matchFeedback').textContent = '';
+        document.getElementById('matchFeedback').style.fontSize = '1.2rem';
+
+        const leftItems = matchPairs.map((p, i) => ({ id: i, text: p.left, full: p.full }));
+        const rightItems = matchPairs.map((p, i) => ({ id: i, text: p.right, full: p.full }));
+        shuffleArray(leftItems);
+        shuffleArray(rightItems);
+
+        leftItems.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'match-item';
+            div.textContent = item.text;
+            div.dataset.id = item.id;
+            div.dataset.full = item.full;
+            div.onclick = () => selectLeft(div);
+            leftCol.appendChild(div);
+        });
+        rightItems.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'match-item';
+            div.textContent = item.text;
+            div.dataset.id = item.id;
+            div.dataset.full = item.full;
+            div.onclick = () => selectRight(div);
+            rightCol.appendChild(div);
+        });
+    }
+
+    function selectLeft(el) {
+        if (el.classList.contains('matched')) return;
+        document.querySelectorAll('#matchLeft .match-item').forEach(i => i.classList.remove('selected'));
+        el.classList.add('selected');
+        selectedLeft = el;
+        checkMatch();
+    }
+    function selectRight(el) {
+        if (el.classList.contains('matched')) return;
+        document.querySelectorAll('#matchRight .match-item').forEach(i => i.classList.remove('selected'));
+        el.classList.add('selected');
+        selectedRight = el;
+        checkMatch();
+    }
+
+    function checkMatch() {
+        if (!selectedLeft || !selectedRight) return;
+        const leftId = selectedLeft.dataset.id;
+        const rightId = selectedRight.dataset.id;
+        const feedback = document.getElementById('matchFeedback');
+        if (leftId === rightId) {
+            selectedLeft.classList.remove('selected');
+            selectedRight.classList.remove('selected');
+            selectedLeft.classList.add('matched');
+            selectedRight.classList.add('matched');
+            speak(selectedLeft.dataset.full);
+            feedback.textContent = `✅ 正確！${selectedLeft.dataset.full}`;
+            feedback.style.color = '#4caf50';
+            matchedCount++;
+            selectedLeft = null;
+            selectedRight = null;
+            if (matchedCount === totalPairs) {
+                feedback.textContent = '🎉 太棒了！全部配對正確！';
+                feedback.style.color = '#ff9800';
+                feedback.style.fontSize = '1.4rem';
+            }
+        } else {
+            feedback.textContent = '❌ 不對哦，再試試看！';
+            feedback.style.color = '#f44336';
+            const tempLeft = selectedLeft;
+            const tempRight = selectedRight;
+            setTimeout(() => {
+                if (tempLeft) tempLeft.classList.remove('selected');
+                if (tempRight) tempRight.classList.remove('selected');
+            }, 500);
+            selectedLeft = null;
+            selectedRight = null;
+        }
+    }
+    function resetMatch() { initMatch(); }
+
+    // ========== 象形字配對 ==========
+    const pictogramSVGs = {
+        '水': '<path d="M50 12 C50 12 30 42 30 58 C30 72 39 82 50 82 C61 82 70 72 70 58 C70 42 50 12 50 12 Z" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/><path d="M28 60 Q50 48 72 60" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M32 72 Q50 62 68 72" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/>',
+        '家': '<path d="M20 50 L50 22 L80 50" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 50 L30 82 L70 82 L70 50" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42 82 L42 65 L58 65 L58 82" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/>',
+        '刀': '<path d="M30 20 L30 80 Q30 88 38 88 L42 88" fill="none" stroke="#6b4f3a" stroke-width="7" stroke-linecap="round"/><path d="M30 25 Q65 20 72 50 Q65 70 42 75" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/>',
+        '弓': '<path d="M28 20 Q70 20 70 50 Q70 80 28 80" fill="none" stroke="#6b4f3a" stroke-width="7" stroke-linecap="round"/><path d="M28 20 L28 80" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M50 20 L50 80" fill="none" stroke="#6b4f3a" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 6"/>',
+        '牛': '<path d="M30 30 Q50 18 70 30" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/><path d="M35 30 L30 15" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/><path d="M65 30 L70 15" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/><path d="M50 30 L50 82" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/><path d="M35 55 L65 55" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M30 82 L70 82" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/>',
+        '米': '<path d="M50 15 L50 85" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/><path d="M25 30 L75 70" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M75 30 L25 70" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M20 50 L80 50" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M35 15 L35 35" fill="none" stroke="#6b4f3a" stroke-width="4" stroke-linecap="round"/><path d="M65 15 L65 35" fill="none" stroke="#6b4f3a" stroke-width="4" stroke-linecap="round"/><path d="M35 65 L35 85" fill="none" stroke="#6b4f3a" stroke-width="4" stroke-linecap="round"/><path d="M65 65 L65 85" fill="none" stroke="#6b4f3a" stroke-width="4" stroke-linecap="round"/>',
+        '果': '<circle cx="50" cy="45" r="22" fill="none" stroke="#6b4f3a" stroke-width="6"/><path d="M50 23 L50 8" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/><path d="M50 12 Q65 5 72 15 Q65 25 50 23" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M50 67 L50 90" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/><path d="M38 78 L62 78" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><circle cx="42" cy="45" r="3" fill="#6b4f3a"/><circle cx="58" cy="45" r="3" fill="#6b4f3a"/>',
+        '衣': '<path d="M50 18 L30 35 L25 60 L35 60 L35 85 L65 85 L65 60 L75 60 L70 35 Z" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 18 L50 35" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M35 50 L65 50" fill="none" stroke="#6b4f3a" stroke-width="4" stroke-linecap="round"/>',
+        '豆': '<path d="M28 25 L72 25 L68 45 L32 45 Z" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 45 L35 82 L65 82 L65 45" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 82 L68 82" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/><path d="M42 55 L42 72" fill="none" stroke="#6b4f3a" stroke-width="4" stroke-linecap="round"/><path d="M58 55 L58 72" fill="none" stroke="#6b4f3a" stroke-width="4" stroke-linecap="round"/>',
+        '車': '<rect x="22" y="30" width="56" height="45" rx="5" fill="none" stroke="#6b4f3a" stroke-width="6"/><path d="M50 30 L50 75" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M22 52 L78 52" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><circle cx="35" cy="82" r="8" fill="none" stroke="#6b4f3a" stroke-width="5"/><circle cx="65" cy="82" r="8" fill="none" stroke="#6b4f3a" stroke-width="5"/><path d="M30 30 L30 20 M70 30 L70 20" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/>',
+        '手': '<path d="M50 15 L50 50" fill="none" stroke="#6b4f3a" stroke-width="7" stroke-linecap="round"/><path d="M35 25 L35 50" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M65 25 L65 50" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M22 40 L22 55" fill="none" stroke="#6b4f3a" stroke-width="4" stroke-linecap="round"/><path d="M78 40 L78 55" fill="none" stroke="#6b4f3a" stroke-width="4" stroke-linecap="round"/><path d="M30 55 Q50 80 70 55" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/><path d="M50 50 L50 85" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/>',
+        '木': '<path d="M50 12 L50 88" fill="none" stroke="#6b4f3a" stroke-width="7" stroke-linecap="round"/><path d="M50 35 L25 20" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/><path d="M50 35 L75 20" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/><path d="M50 55 L20 45" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M50 55 L80 45" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M35 88 L65 88" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/>',
+        '沙': '<path d="M15 55 Q30 45 45 55 Q60 65 75 55 Q85 50 90 55" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M15 68 Q30 58 45 68 Q60 78 75 68 Q85 63 90 68" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M15 81 Q30 71 45 81 Q60 91 75 81 Q85 76 90 81" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M65 15 Q75 30 65 45" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="25" r="5" fill="#6b4f3a"/><circle cx="45" cy="20" r="4" fill="#6b4f3a"/><circle cx="55" cy="32" r="4" fill="#6b4f3a"/>',
+        '吃': '<path d="M30 25 Q30 15 40 15 Q50 15 50 25 L50 45 Q50 55 40 55 Q30 55 30 45 Z" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M40 55 L40 85" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M55 25 Q75 20 80 40 Q85 60 70 75" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M62 40 L72 40" fill="none" stroke="#6b4f3a" stroke-width="4" stroke-linecap="round"/><path d="M62 52 L72 52" fill="none" stroke="#6b4f3a" stroke-width="4" stroke-linecap="round"/>',
+        '羊': '<path d="M30 25 Q50 15 70 25" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/><path d="M35 25 L30 10" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M65 25 L70 10" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M50 25 L50 50" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round"/><path d="M30 50 L70 50" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/><path d="M35 50 L35 85 L65 85 L65 50" fill="none" stroke="#6b4f3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 50 L50 85" fill="none" stroke="#6b4f3a" stroke-width="5" stroke-linecap="round"/>'
+    };
+
+    const pictogramData = [
+        { char: '水' }, { char: '家' }, { char: '刀' }, { char: '弓' }, { char: '牛' },
+        { char: '米' }, { char: '果' }, { char: '衣' }, { char: '豆' }, { char: '車' },
+        { char: '手' }, { char: '木' }, { char: '沙' }, { char: '吃' }, { char: '羊' }
+    ];
+
+    let selectedPicto = null;
+    let selectedChar = null;
+    let pictoMatchedCount = 0;
+    const totalPicto = pictogramData.length;
+
+    function initPictogram() {
+        const pictoGrid = document.getElementById('pictogramGrid');
+        const charGrid = document.getElementById('charGrid');
+        pictoGrid.innerHTML = '';
+        charGrid.innerHTML = '';
+        selectedPicto = null;
+        selectedChar = null;
+        pictoMatchedCount = 0;
+        document.getElementById('pictoFeedback').textContent = '';
+        document.getElementById('pictoFeedback').style.fontSize = '1.2rem';
+
+        const shuffledPicto = shuffleArray([...pictogramData]);
+        shuffledPicto.forEach((item) => {
+            const card = document.createElement('div');
+            card.className = 'pictogram-card';
+            card.dataset.char = item.char;
+            card.innerHTML = `
+                <div class="pictogram-svg">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${pictogramSVGs[item.char]}</svg>
+                </div>
+            `;
+            card.onclick = () => selectPicto(card);
+            pictoGrid.appendChild(card);
+        });
+
+        const shuffledChar = shuffleArray([...pictogramData]);
+        shuffledChar.forEach((item) => {
+            const card = document.createElement('div');
+            card.className = 'char-card';
+            card.dataset.char = item.char;
+            card.textContent = item.char;
+            card.onclick = () => selectChar(card);
+            charGrid.appendChild(card);
+        });
+    }
+
+    function selectPicto(card) {
+        if (card.classList.contains('matched')) return;
+        document.querySelectorAll('.pictogram-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedPicto = card;
+        checkPictoMatch();
+    }
+
+    function selectChar(card) {
+        if (card.classList.contains('matched')) return;
+        document.querySelectorAll('.char-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedChar = card;
+        checkPictoMatch();
+    }
+
+    function checkPictoMatch() {
+        if (!selectedPicto || !selectedChar) return;
+        const feedback = document.getElementById('pictoFeedback');
+        const pictoChar = selectedPicto.dataset.char;
+        const charChar = selectedChar.dataset.char;
+
+        if (pictoChar === charChar) {
+            selectedPicto.classList.remove('selected');
+            selectedChar.classList.remove('selected');
+            selectedPicto.classList.add('matched');
+            selectedChar.classList.add('matched');
+            speak(pictoChar);
+            feedback.textContent = `✅ 正確！「${pictoChar}」`;
+            feedback.style.color = '#4caf50';
+            pictoMatchedCount++;
+            selectedPicto = null;
+            selectedChar = null;
+            if (pictoMatchedCount === totalPicto) {
+                feedback.textContent = '🎉 太棒了！全部配對正確！你認識了 15 個象形字！';
+                feedback.style.color = '#ff9800';
+                feedback.style.fontSize = '1.4rem';
+            }
+        } else {
+            feedback.textContent = '❌ 不對哦，再想想這個圖畫像甚麼？';
+            feedback.style.color = '#f44336';
+            const tempPicto = selectedPicto;
+            const tempChar = selectedChar;
+            setTimeout(() => {
+                if (tempPicto) tempPicto.classList.remove('selected');
+                if (tempChar) tempChar.classList.remove('selected');
+            }, 600);
+            selectedPicto = null;
+            selectedChar = null;
+        }
+    }
+
+    function resetPictogram() {
+        initPictogram();
+    }
+
+    // ========== 頁面載入 ==========
+    window.onload = function() {
+        initMatch();
+        initPictogram();
+    };
+</script>
+
+</body>
+</html>
